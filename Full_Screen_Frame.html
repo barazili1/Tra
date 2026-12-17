@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <!-- Edge-to-edge mobile viewport configuration -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Full Screen Frame</title>
+    <!-- Tailwind CSS for utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Reset margin, padding, and lock viewport to prevent scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0a0a0a;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Full-screen seamless iframe with 100vh fallback and 100dvh for mobile browsers */
+        #app-frame {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            border: none;
+            margin: 0;
+            padding: 0;
+            display: block;
+            background-color: #0a0a0a;
+            z-index: 1;
+        }
+
+        /* Smooth fade-out transition for the loading overlay */
+        #loader-overlay {
+            transition: opacity 0.45s ease-out, visibility 0.45s ease-out;
+        }
+
+        #loader-overlay.hidden-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-[#0a0a0a] text-white">
+
+    <!-- Loading Indicator Overlay -->
+    <div id="loader-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0a0a0a]">
+        <div class="relative w-11 h-11 mb-4">
+            <div class="absolute inset-0 rounded-full border-2 border-neutral-800"></div>
+            <div class="absolute inset-0 rounded-full border-2 border-t-white border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
+        </div>
+        <p class="text-sm text-neutral-400 tracking-wide">جاري التحميل...</p>
+    </div>
+
+    <!-- Full-Screen Embedded Iframe -->
+    <iframe
+        id="app-frame"
+        src="https://wager-whiz-companion.lovable.app"
+        title="Full Screen Frame"
+        allow="fullscreen; clipboard-read; clipboard-write; autoplay; camera; microphone"
+        allowfullscreen
+        loading="eager">
+    </iframe>
+
+    <script>
+        (function () {
+            const iframe = document.getElementById('app-frame');
+            const loader = document.getElementById('loader-overlay');
+
+            // Hide loading overlay smoothly
+            function hideLoader() {
+                if (loader && !loader.classList.contains('hidden-overlay')) {
+                    loader.classList.add('hidden-overlay');
+                }
+            }
+
+            // Hide once the iframe finishes loading
+            if (iframe) {
+                iframe.addEventListener('load', function () {
+                    // Brief delay ensures the embedded content has painted cleanly
+                    setTimeout(hideLoader, 150);
+                });
+            }
+
+            // Fallback timeout in case onload is delayed or blocked by cross-origin policies
+            setTimeout(hideLoader, 8000);
+        })();
+    </script>
+</body>
+</html>
